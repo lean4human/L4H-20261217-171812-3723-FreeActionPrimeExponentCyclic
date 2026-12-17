@@ -12,18 +12,6 @@
   "targets": {
     "proposition": {
       "kind": "open-question",
-      "state": "preparing",
-      "target_digest": "dff5d70ad8b434a2a445a04d7f0c129ccea582e1e5a88878c56234a1b5991aa7",
-      "source": {
-        "revision": "6bee828e0cad6cae02e235565d0f16c55b522938",
-        "path": "README.md",
-        "sha256": "f636142eb85c7970f1e4cb2cadda541eecb157fc97896d34f57d999e53a61f18",
-        "authors": [
-          "V. D. Mazurov"
-        ],
-        "locator": "ConjectureBench, kourovka-main-17-069, statement.text, lines 1 and 2 before the signature",
-        "prior_credit": "V. D. Mazurov posed Problem 17.69 in the Kourovka Notebook. His Problem 16.54 defines the term free. Bespoke Labs supplies the ConjectureBench record."
-      },
       "reading": {
         "en": {
           "statement": "Let $G$ be a group of prime exponent acting by automorphisms on a nontrivial abelian group $A$. If no nonidentity element of $G$ fixes a nonidentity element of $A$, must $G$ be cyclic?",
@@ -35,7 +23,43 @@
           "title": "幂指数为素数的群在非平凡阿贝尔群上的自由作用",
           "value": "即使允许无限群，非单位元没有非平凡不动点这一要求能在多大程度上限制整个作用群的结构？"
         }
-      }
+      },
+      "review": {
+        "boundary_cases": "All automorphisms fix the identity. Mazurov explicitly excludes that point in Problem 16.54. The abelian group must be nontrivial. No finite generation assumption appears.",
+        "correspondence": {
+          "conclusion": "The acting group is cyclic.",
+          "correspondence": "The two inequalities exclude the identity of G and the identity of A separately. Writing the action on the left in place of the right action in Problem 16.54 amounts to replacing the acting element by its inverse, preserving the fixed point condition.",
+          "definitions": "A prime exponent is the least common positive power giving the identity and is itself prime. The action is a homomorphism into the group of automorphisms.",
+          "hypotheses": "The exponent is the least positive integer $m$ with $g^m=1$ for every $g\\in G$. The action is a group homomorphism $\\rho:G\\to\\mathrm{Aut}(A)$. In Mazurov's terminology it is free if $\\rho(g)(a)\\ne a$ whenever $g\\ne 1$ and $a\\ne 1$. Neither group is assumed finite.",
+          "reviewer": "site-review-2WXDbXwF8uaORjntZSAoPFVwmfmuqFYxOxtIfeN-NkQ",
+          "scope": "Both groups and the action are universally quantified. The conclusion concerns G alone.",
+          "source_statement": "Let G be a group of prime exponent acting freely on a non-trivial abelian\ngroup. Is G cyclic?"
+        },
+        "dependencies": "Mathlib Monoid.exponent, Nat.Prime, CommGroup, MulAut, Nontrivial and IsCyclic.",
+        "domains": "Abstract groups of any cardinality. The action on the abelian group is by group automorphisms.",
+        "evidence": {
+          "audit_sha256": "e28985bb4fa51b546a02f952b5ba25ab83e35d5f2d2b633e3abf6eb11c04228a",
+          "owner_pull_request": 1,
+          "proposal_sha256": "a5af17491cfaab20d632f6d234d6d48c59fa75858787eabca373ed7ce86122c4"
+        },
+        "nonvacuity": "The cyclic group of order two acts by inversion on the cyclic group of order three. Its nonidentity element fixes only the identity.",
+        "preparer": "site-publication-6bee828e0cad6cae02e235565d0f16c55b522938",
+        "reviewer": "site-review-2WXDbXwF8uaORjntZSAoPFVwmfmuqFYxOxtIfeN-NkQ",
+        "source_sha256": "f636142eb85c7970f1e4cb2cadda541eecb157fc97896d34f57d999e53a61f18",
+        "target_digest": "dff5d70ad8b434a2a445a04d7f0c129ccea582e1e5a88878c56234a1b5991aa7"
+      },
+      "source": {
+        "authors": [
+          "V. D. Mazurov"
+        ],
+        "locator": "ConjectureBench, kourovka-main-17-069, statement.text, lines 1 and 2 before the signature",
+        "path": "README.md",
+        "prior_credit": "V. D. Mazurov posed Problem 17.69 in the Kourovka Notebook. His Problem 16.54 defines the term free. Bespoke Labs supplies the ConjectureBench record.",
+        "revision": "6bee828e0cad6cae02e235565d0f16c55b522938",
+        "sha256": "f636142eb85c7970f1e4cb2cadda541eecb157fc97896d34f57d999e53a61f18"
+      },
+      "state": "ready",
+      "target_digest": "dff5d70ad8b434a2a445a04d7f0c129ccea582e1e5a88878c56234a1b5991aa7"
     }
   }
 }
