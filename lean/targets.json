@@ -9,5 +9,33 @@
   "harness_revision": "4b61356bc65d05ed90cee2f342db5cae1e8c2381",
   "repository": "lean4human/L4H-20261217-171812-3723-FreeActionPrimeExponentCyclic",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "state": "preparing",
+      "target_digest": "dff5d70ad8b434a2a445a04d7f0c129ccea582e1e5a88878c56234a1b5991aa7",
+      "source": {
+        "revision": "6bee828e0cad6cae02e235565d0f16c55b522938",
+        "path": "README.md",
+        "sha256": "f636142eb85c7970f1e4cb2cadda541eecb157fc97896d34f57d999e53a61f18",
+        "authors": [
+          "V. D. Mazurov"
+        ],
+        "locator": "ConjectureBench, kourovka-main-17-069, statement.text, lines 1 and 2 before the signature",
+        "prior_credit": "V. D. Mazurov posed Problem 17.69 in the Kourovka Notebook. His Problem 16.54 defines the term free. Bespoke Labs supplies the ConjectureBench record."
+      },
+      "reading": {
+        "en": {
+          "statement": "Let $G$ be a group of prime exponent acting by automorphisms on a nontrivial abelian group $A$. If no nonidentity element of $G$ fixes a nonidentity element of $A$, must $G$ be cyclic?",
+          "title": "Groups of prime exponent acting freely on a nontrivial abelian group",
+          "value": "The question asks how strongly the absence of fixed points constrains the entire acting group, even when the groups may be infinite."
+        },
+        "zh": {
+          "statement": "设群 $G$ 的幂指数是素数，并且 $G$ 通过自同构作用于非平凡阿贝尔群 $A$。若 $G$ 中每个非单位元都不固定 $A$ 的任何非单位元，则 $G$ 必为循环群吗？",
+          "title": "幂指数为素数的群在非平凡阿贝尔群上的自由作用",
+          "value": "即使允许无限群，非单位元没有非平凡不动点这一要求能在多大程度上限制整个作用群的结构？"
+        }
+      }
+    }
+  }
 }
