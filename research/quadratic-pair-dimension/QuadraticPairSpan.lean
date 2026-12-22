@@ -127,8 +127,67 @@ theorem finite_adjoin_and_finrank_le (x y : Rˣ) (n : ℕ) (period : (x * y) ^ (
     simpa only [Set.finrank, Fintype.card_sum, Fintype.card_fin, two_mul] using
       (finrank_range_le_card (R := K) vectors))
 
+
+theorem finite_adjoin_and_finrank_le_of_norm_zero (x y : Rˣ) (n : ℕ)
+    (period : (x * y) ^ (n + 2) = 1)
+    (normZero : ∑ j ∈ Finset.range (n + 2), ((x * y : Rˣ) : R) ^ j = 0)
+    (a b c d : K)
+    (xQuadratic : (x : R) * (x : R) = a • (x : R) + algebraMap K R b)
+    (yQuadratic : (y : R) * (y : R) = c • (y : R) + algebraMap K R d) :
+    Module.Finite K (Algebra.adjoin K ({(x : R), (y : R)} : Set R)) ∧
+    Module.finrank K (Algebra.adjoin K ({(x : R), (y : R)} : Set R)) ≤ 2 * (n + 1) := by
+  let Z : R := (x * y : Rˣ)
+  let vectors : Fin (n + 1) ⊕ Fin (n + 1) → R :=
+    Sum.elim (fun j => Z ^ j.val) (fun j => Z ^ j.val * (x : R))
+  let S := Submodule.span K (Set.range vectors)
+  have lowerTerm (j : ℕ) (hj : j < n + 1) : Z ^ j ∈ S :=
+    Submodule.subset_span ⟨Sum.inl ⟨j, hj⟩, rfl⟩
+  have lowerTerminal (j : ℕ) (hj : j < n + 1) : Z ^ j * (x : R) ∈ S :=
+    Submodule.subset_span ⟨Sum.inr ⟨j, hj⟩, rfl⟩
+  have lastPower : Z ^ (n + 1) = -(∑ j ∈ Finset.range (n + 1), Z ^ j) := by
+    change ∑ j ∈ Finset.range (n + 2), Z ^ j = 0 at normZero
+    rw [show n + 2 = (n + 1) + 1 by omega, Finset.sum_range_succ] at normZero
+    exact eq_neg_of_add_eq_zero_right normZero
+  have periodInRing : Z ^ (n + 2) = 1 :=
+    congrArg (fun z : Rˣ => (z : R)) period
+  have reduction (j : ℕ) : Z ^ j = Z ^ (j % (n + 2)) := by
+    calc
+      Z ^ j = Z ^ (j % (n + 2) + (n + 2) * (j / (n + 2))) := by rw [Nat.mod_add_div]
+      _ = _ := by rw [pow_add, pow_mul, periodInRing, one_pow, mul_one]
+  have covered : terms x y ⊆ S := by
+    rintro v (⟨j, rfl⟩ | ⟨j, rfl⟩)
+    · change Z ^ j ∈ S
+      rw [reduction]
+      by_cases bound : j % (n + 2) < n + 1
+      · exact lowerTerm _ bound
+      · have last : j % (n + 2) = n + 1 := by
+          have := Nat.mod_lt j (by omega : 0 < n + 2)
+          omega
+        rw [last, lastPower]
+        exact S.neg_mem (S.sum_mem fun i hi => lowerTerm i (Finset.mem_range.mp hi))
+    · change Z ^ j * (x : R) ∈ S
+      rw [reduction]
+      by_cases bound : j % (n + 2) < n + 1
+      · exact lowerTerminal _ bound
+      · have last : j % (n + 2) = n + 1 := by
+          have := Nat.mod_lt j (by omega : 0 < n + 2)
+          omega
+        rw [last, lastPower, neg_mul, Finset.sum_mul]
+        exact S.neg_mem (S.sum_mem fun i hi => lowerTerminal i (Finset.mem_range.mp hi))
+  have containsAdjoin : (Algebra.adjoin K ({(x : R), (y : R)} : Set R)).toSubmodule ≤ S :=
+    (adjoin_le_span x y (n + 1) period a b c d xQuadratic yQuadratic).trans
+      (Submodule.span_le.mpr covered)
+  let : Module.Finite K S := Module.Finite.span_of_finite K (Set.finite_range vectors)
+  refine ⟨Module.Finite.of_injective (Submodule.inclusion containsAdjoin)
+    (Submodule.inclusion_injective _), ?_⟩
+  exact (Submodule.finrank_mono containsAdjoin).trans (by
+    simpa only [Set.finrank, Fintype.card_sum, Fintype.card_fin, two_mul] using
+      (finrank_range_le_card (R := K) vectors))
+
 end QuadraticPairSpan
 
 #print axioms QuadraticPairSpan.adjoin_le_span
 
 #print axioms QuadraticPairSpan.finite_adjoin_and_finrank_le
+
+#print axioms QuadraticPairSpan.finite_adjoin_and_finrank_le_of_norm_zero
